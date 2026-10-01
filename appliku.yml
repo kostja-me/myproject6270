@@ -33,12 +33,21 @@ databases:
 services:
   beat:
     command: bash celery-beat.sh
+    resources_limits_memory: "256m"
+    resources_reservations_memory: "512m"
   release:
     command: bash release.sh
+    resources_limits_memory: "64m"
   web:
     command: bash web.sh
+    resources_limits_memory: "512m"
+    resources_limits_cpus: "0.5"
+    resources_reservations_memory: "256m"
+    resources_reservations_cpus: "0.25"
   worker:
     command: bash celery-worker.sh
+    resources_limits_memory: "384m"
+    resources_limits_cpus: "1"
 volumes:
   media:
     target: "/media/"
